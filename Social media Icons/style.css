@@ -3,3 +3,221 @@
     padding: 0;
     box-sizing: border-box;
 }
+:root{
+  --bg-start: #090d16;
+  --bg-end: #131c2e;
+  --surface: rgba(30, 41, 59, 0.72);
+  --surface-border: rgba(148, 163, 184, 0.16);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --icon-size: 64px;
+  --icon-size-mobile: 54px;
+  --radius-full: 9999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Brand Colors */
+  --brand-facebook: #1877f2;
+  --brand-twitter: #0f172a;
+  --brand-instagram: linear-gradient(45deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+  --brand-instagram-solid: #dd2a7b;
+  --brand-linkedin: #0a66c2;
+  --brand-github: #24292f;
+  --brand-youtube: #ef4444;
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+    linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Container */
+.container{
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+}
+.container h1{
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 10px;
+}
+.container p{
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  margin-bottom: clamp(36px, 7vw, 56px);
+}
+
+/* Social Icons Row */
+.social-icons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(16px, 3vw, 26px);
+  list-style: none;
+}
+
+/* Icon Button */
+.social-icons li a{
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow:
+    0 10px 24px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.3s var(--ease-smooth),
+    border-color 0.3s var(--ease-smooth),
+    color 0.25s var(--ease-smooth);
+  z-index: 1;
+}
+
+/* Expanding Brand Fill */
+.social-icons li a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-full);
+  background: var(--brand-fill, var(--brand-color));
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 0.38s var(--ease-spring),
+    opacity 0.25s var(--ease-smooth);
+  z-index: -1;
+}
+
+/* Tooltip */
+.social-icons li a .tooltip{
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--brand-tooltip, var(--brand-color));
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, 8px) scale(0.95);
+  transition:
+    opacity 0.22s var(--ease-smooth),
+    transform 0.32s var(--ease-spring);
+}
+
+/* Tooltip Arrow */
+.social-icons li a .tooltip::after{
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0;
+  border-style: solid;
+  border-color: var(--brand-tooltip, var(--brand-color)) transparent transparent transparent;
+}
+
+/* Hover & Keyboard Focus States */
+.social-icons li a:is(:hover, :focus-visible){
+  transform: translateY(-7px) scale(1.06);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    0 18px 30px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.social-icons li a:focus-visible{
+  outline: 2px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+.social-icons li a:is(:hover, :focus-visible)::before{
+  transform: scale(1);
+  opacity: 1;
+}
+.social-icons li a:is(:hover, :focus-visible) .tooltip{
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Brand Themes */
+.facebook{
+  --brand-color: var(--brand-facebook);
+}
+.twitter{
+  --brand-color: var(--brand-twitter);
+}
+.instagram{
+  --brand-color: var(--brand-instagram-solid);
+  --brand-fill: var(--brand-instagram);
+  --brand-tooltip: var(--brand-instagram);
+}
+.linkedin{
+  --brand-color: var(--brand-linkedin);
+}
+.github{
+  --brand-color: var(--brand-github);
+}
+.youtube{
+  --brand-color: var(--brand-youtube);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px){
+  .social-icons li a {
+    width: var(--icon-size-mobile);
+    height: var(--icon-size-mobile);
+    font-size: 1.3rem;
+  }
+  .social-icons li a .tooltip{
+    top: -42px;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce){
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
