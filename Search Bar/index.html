@@ -1,33 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <title>Search bar</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Search Bar - CSS Project | TechGuy 360</title>
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <div class="logo">ANA Search</div>
 
+  <main class="main-wrapper">
+    <!-- Clean Google-inspired Logo -->
+    <h1 class="brand-logo" aria-label="Search">
+      <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+    </h1>
 
-        <div class="search-box">
-            <div class="search-bar">
-                <a class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></a>
-                <input type="text">
-                <a class="close-icon"><i class="fa-solid fa-xmark"></i></a>
-            </div>
+    <form class="search-form" action="#" method="GET" role="search">
+      <!-- Pill Search Bar -->
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
 
-            <div class="suggestion-text">
-                <p>How to become an AI Engineer in 6months</p>
-                <p>How to become an AI Engineer in 6months</p>
-                <p>How to become an AI Engineer in 6months</p>
-                <p>How to become an AI Engineer in 6months</p>
-                <p>How to become an AI Engineer in 6months</p>
-                <p>How to become an AI Engineer in 6months</p>
-            </div>
-        </div>   
-    </div>
+        <input 
+          type="search" 
+          class="search-input" 
+          aria-label="Search"
+          autocomplete="off"
+          required
+        >
+
+        <!-- Clear Button (appears when typing) -->
+        <button type="reset" class="clear-btn" aria-label="Clear" title="Clear">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+
+        <span class="icon-divider" aria-hidden="true"></span>
+
+        <!-- Voice Search & Camera (Lens) Icons -->
+        <div class="action-icons">
+          <button type="button" class="tool-btn" aria-label="Search by voice" title="Search by voice">
+            <i class="fa-solid fa-microphone voice-icon" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="tool-btn" aria-label="Search by image" title="Search by image">
+            <i class="fa-solid fa-camera lens-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </main>
+
 </body>
 </html>
