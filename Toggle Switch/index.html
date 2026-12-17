@@ -1,12 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toggle Switch - CSS Project | TechGuy 360</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Toggle Switch - CSS Project | TechGuy 360</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <main class="container">
+    <header class="header">
+      <div class="badge">
+        <i class="fa-solid fa-sliders"></i>
+        <span>UI Component</span>
+      </div>
+      <h1>Toggle Switch</h1>
+      <p>Smooth, accessible, and customizable controls with zero blue tones.</p>
+    </header>
+
+    <section class="card" aria-label="Settings toggles">
+      <!-- Theme Switch -->
+      <div class="toggle-row">
+        <div class="label-group">
+          <span class="icon-box icon-amber">
+            <i class="fa-solid fa-sun" id="theme-icon"></i>
+          </span>
+          <div>
+            <h2>Appearance</h2>
+            <p id="theme-status">Warm Light Mode</p>
+          </div>
+        </div>
+        <label class="switch" aria-label="Toggle dark mode">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="slider">
+            <i class="fa-solid fa-sun slider-icon off-icon"></i>
+            <i class="fa-solid fa-moon slider-icon on-icon"></i>
+          </span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Notifications Switch -->
+      <div class="toggle-row">
+        <div class="label-group">
+          <span class="icon-box icon-emerald">
+            <i class="fa-solid fa-bell"></i>
+          </span>
+          <div>
+            <h2>Notifications</h2>
+            <p id="notif-status">Enabled</p>
+          </div>
+        </div>
+        <label class="switch switch-emerald" aria-label="Toggle notifications">
+          <input type="checkbox" id="notif-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Sound Effects Switch -->
+      <div class="toggle-row">
+        <div class="label-group">
+          <span class="icon-box icon-terracotta">
+            <i class="fa-solid fa-volume-high"></i>
+          </span>
+          <div>
+            <h2>Sound Effects</h2>
+            <p id="sound-status">Muted</p>
+          </div>
+        </div>
+        <label class="switch switch-terracotta" aria-label="Toggle sound effects">
+          <input type="checkbox" id="sound-toggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Auto-Save Switch -->
+      <div class="toggle-row">
+        <div class="label-group">
+          <span class="icon-box icon-plum">
+            <i class="fa-solid fa-floppy-disk"></i>
+          </span>
+          <div>
+            <h2>Auto-Save</h2>
+            <p id="autosave-status">Active</p>
+          </div>
+        </div>
+        <label class="switch switch-plum" aria-label="Toggle auto-save">
+          <input type="checkbox" id="autosave-toggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="status-bar" id="status-bar" aria-live="polite">
+      <i class="fa-solid fa-circle-check"></i>
+      <span id="status-message">Ready — click any switch to test.</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
