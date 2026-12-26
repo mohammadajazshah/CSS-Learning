@@ -1,36 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 8 – Progress Bar Component</title>
+  <!-- Font Awesome CDN -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Progress bar Started -->
-                        <div class="progress-container">
-                          <div class="progress-text">
-                            <h2>Experience Level <span>Expert</span></h2>
-                            
-                            <div class="progress-wrap">
-                              <div class="progress-skills">
+  <main class="container">
+    <header class="card-header">
+      <div class="badge">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Day 8</span>
+      </div>
+      <h1>Progress Bar Dashboard</h1>
+      <p>Animated, reusable progress indicators built with pure HTML & CSS.</p>
+    </header>
 
-                                <div class="progress-bar">
-                                  <div class="c"><span>85%</span></div>
-                                </div>
-                              </div>
-                            </div>
+    <section class="progress-list">
+      <!-- 1. Project Completion (Solid Gradient) -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-solid fa-list-check icon-blue"></i>
+            <span class="label">Website Redesign</span>
+          </div>
+          <span class="percentage">85%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-blue" style="--target: 85%;"></div>
+        </div>
+      </div>
 
-                          </div>
+      <!-- 2. Skill Level (Success Green) -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-brands fa-html5 icon-green"></i>
+            <span class="label">HTML5 & Semantic Markup</span>
+          </div>
+          <span class="percentage">95%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-green" style="--target: 95%;"></div>
+        </div>
+      </div>
 
-                          <div class="project-done">
-                            <h1>Problems-solved <span>250+</span></h1>
-                          </div>
-                        </div>
-                        <!-- Progress bar Ended -->
+      <!-- 3. Animated Striped Loading Bar -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-solid fa-cloud-arrow-up icon-purple"></i>
+            <span class="label">Asset Upload (Striped)</span>
+          </div>
+          <span class="percentage">68%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-purple striped" style="--target: 68%;"></div>
+        </div>
+      </div>
 
+      <!-- 4. Performance Metric (Warning Amber) -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-solid fa-database icon-amber"></i>
+            <span class="label">Cloud Storage Used</span>
+          </div>
+          <span class="percentage">74%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-amber" style="--target: 74%;"></div>
+        </div>
+      </div>
 
-                        
-    <script src="script.js"></script>
+      <!-- 5. Server Load (Alert Rose) -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-solid fa-microchip icon-rose"></i>
+            <span class="label">CPU Performance Load</span>
+          </div>
+          <span class="percentage">42%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-rose" style="--target: 42%;"></div>
+        </div>
+      </div>
+
+      <!-- 6. Indeterminate Loading Bar -->
+      <div class="progress-item">
+        <div class="progress-meta">
+          <div class="label-group">
+            <i class="fa-solid fa-spinner fa-spin icon-slate"></i>
+            <span class="label">Syncing Analytics...</span>
+          </div>
+          <span class="percentage">Active</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill indeterminate"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="card-footer">
+      <span><i class="fa-solid fa-bolt"></i> Pure HTML & CSS</span>
+      <span><i class="fa-solid fa-mobile-screen-button"></i> Fully Responsive</span>
+    </footer>
+  </main>
 </body>
 </html>
