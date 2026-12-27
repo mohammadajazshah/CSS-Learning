@@ -1,11 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Card Design - CSS Project | TechGuy 360</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Card - CSS Project | TechGuy 360</title>
+  <!-- Font Awesome CDN for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+  <main class="container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="icon-box">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <h2>UI/UX Design</h2>
+        <p>Craft visually engaging interfaces with smooth micro-interactions, clean typography, and balanced spacing.</p>
+        <div class="tags">
+          <span><i class="fa-solid fa-layer-group"></i> Design</span>
+          <span><i class="fa-solid fa-palette"></i> Styling</span>
+        </div>
+        <a href="#" class="btn">
+          Explore More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 2 (Featured) -->
+    <div class="card featured">
+      <span class="badge"><i class="fa-solid fa-fire"></i> Popular</span>
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="icon-box">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <h2>Web Development</h2>
+        <p>Build fast, responsive, and lightweight web components using modern HTML5, Flexbox, and CSS3 animations.</p>
+        <div class="tags">
+          <span><i class="fa-brands fa-html5"></i> HTML5</span>
+          <span><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+        </div>
+        <a href="#" class="btn">
+          Explore More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-glow"></div>
+      <div class="card-content">
+        <div class="icon-box">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <h2>Performance</h2>
+        <p>Deliver butter-smooth 60fps hover transitions, hardware-accelerated transforms, and crisp shadow effects.</p>
+        <div class="tags">
+          <span><i class="fa-solid fa-bolt"></i> Fast</span>
+          <span><i class="fa-solid fa-mobile-screen"></i> Responsive</span>
+        </div>
+        <a href="#" class="btn">
+          Explore More <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </main>
+
 </body>
 </html>
