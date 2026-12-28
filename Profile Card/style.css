@@ -1,5 +1,201 @@
+/* Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f4f6f9;
+    padding: 20px;
+}
+
+/* Profile Card Container */
+.profile-card{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 370px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profile-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Top Decorative Header Banner */
+.profile-card::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 36%;
+    width: 100%;
+    background: linear-gradient(135deg, #f46a40, #c43f0b);
+    z-index: 0;
+}
+
+/* Profile Image Section */
+.image{
+    position: relative;
+    height: 140px;
+    width: 140px;
+    border-radius: 50%;
+    background-color: #ff6b26;
+    padding: 4px;
+    margin-bottom: 12px;
+    z-index: 1;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+}
+.profile-card:hover .image{
+    transform: scale(1.04);
+}
+
+.image .profile-img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+}
+
+/* User Info Section */
+.profile-card .text-data{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333;
+    z-index: 1;
+    text-align: center;
+}
+.text-data .name{
+    font-size: 22px;
+    font-weight: 600;
+}
+.text-data .job{
+    font-size: 14px;
+    font-weight: 400;
+    color: #666;
+    margin-top: 2px;
+}
+
+/* Social Media Links */
+.profile-card .media-buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.media-buttons .link{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 16px;
+    height: 36px;
+    width: 36px;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.media-buttons .link:hover{
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Action Buttons */
+.profile-card .buttons{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    gap: 16px;
+    width: 100%;
+}
+.buttons .button{
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    border: 2px solid #4070f4;
+    border-radius: 24px;
+    padding: 8px 26px;
+    background-color: #4070f4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.buttons .button:hover{
+    background-color: #0e4bf1;
+    border-color: #0e4bf1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(64, 112, 244, 0.3);
+}
+.buttons .btn-outline{
+    background-color: transparent;
+    color: #4070f4;
+}
+.buttons .btn-outline:hover{
+    background-color: #4070f4;
+    color: #ffffff;
+}
+
+/* Analytics / Stats Footer */
+.profile-card .analytics{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 24px;
+    width: 100%;
+}
+.analytics .data{
+    display: flex;
+    align-items: center;
+    color: #444;
+    padding: 0 18px;
+    border-right: 1.5px solid #e2e6ea;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+.analytics .data:hover{
+    color: #4070f4;
+}
+.data i{
+    font-size: 16px;
+    margin-right: 6px;
+}
+.data .number{
+    font-size: 14px;
+    font-weight: 500;
+}
+.data:last-child{
+    border-right: none;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 400px){
+    .profile-card{
+        padding: 20px 15px;
+    }
+    .buttons .button{
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+    .analytics .data{
+        padding: 0 12px;
+    }
 }

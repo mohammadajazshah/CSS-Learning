@@ -4,9 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile Card - CSS Project | TechGuy 360</title>
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Link to Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+    <div class="profile-card">
+        <!-- Profile Image Section -->
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Profile Image" class="profile-img">
+        </div>
+
+        <!-- User Information Display -->
+        <div class="text-data">
+            <span class="name">Aarav Sharma</span>
+            <span class="job">Frontend Developer & UI Designer</span>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="media-buttons">
+            <a href="#" style="background: #1877f2;" class="link" aria-label="Facebook">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#" style="background: #000000;" class="link" aria-label="X (Twitter)">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="#" style="background: #e1306c;" class="link" aria-label="Instagram">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#" style="background: #0a66c2;" class="link" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+            <a href="#" style="background: #24292e;" class="link" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons">
+            <button class="button">Follow</button>
+            <button class="button btn-outline">Message</button>
+        </div>
+
+        <!-- Profile Analytics / Stats -->
+        <div class="analytics">
+            <div class="data">
+                <i class="fa-regular fa-heart"></i>
+                <span class="number">24.5k</span>
+            </div>
+            <div class="data">
+                <i class="fa-regular fa-comment"></i>
+                <span class="number">1.8k</span>
+            </div>
+            <div class="data">
+                <i class="fa-solid fa-share"></i>
+                <span class="number">540</span>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
