@@ -1,45 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />">
-    <title>ID Card</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional ID Card</title>
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="card-container">
-        <div class="circle circle-1"></div>
-        <div class="circle circle-2"></div>
-        <div class="circle circle-3"></div>
+  <main class="container">
+    <div class="id-card">
+      <!-- Lanyard Slot -->
+      <div class="card-slot"></div>
 
-        <div class="card">
-            <div class="card-image">
-                <img class="card-img" src="/ID Card/img/profile.jpg
-                " alt="Card Image">
-            </div>
-
-            <div class="card-text">
-                <h1 class="student-name">John Doe</h1>
-                <h2 class="college-name">SISTec GN Bhopal</h2>
-                <p class="student-mob">Mob.: 123456789</p>
-                <p class="student-id">ID: 123456789</p>
-                <p class="course">Course: B.Tech in CSE</p>
-            </div>
-
-            <div class="college-media"> 
-                <p class="college-contact">https://www.sistec.ac.in/ | +1 234 567 890</p>
-            </div>
-
-                <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-square-whatsapp"></i></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-square-youtube"></i></a>
-                </div>
+      <!-- Card Header / Organization Details -->
+      <header class="card-header">
+        <div class="org-brand">
+          <div class="org-logo">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <div class="org-text">
+            <h1>NEXUS TECH</h1>
+            <p>Innovation & Design</p>
+          </div>
         </div>
+        <span class="badge-type">EMPLOYEE</span>
+      </header>
+
+      <!-- Profile Photo Section -->
+      <section class="profile-section">
+        <div class="avatar-wrapper">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80"
+            alt="Elena Vance"
+            class="avatar"
+          />
+          <span class="status-indicator" title="Active"></span>
+        </div>
+        <h2 class="user-name">Elena Vance</h2>
+        <p class="user-role">Senior UI/UX Engineer</p>
+      </section>
+
+      <!-- User Information Display -->
+      <section class="info-section">
+        <div class="info-row">
+          <span class="info-label">
+            <i class="fa-solid fa-id-badge"></i> ID No
+          </span>
+          <span class="info-value">NT-2026-0842</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">
+            <i class="fa-solid fa-building"></i> Dept
+          </span>
+          <span class="info-value">Product Design</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">
+            <i class="fa-solid fa-envelope"></i> Email
+          </span>
+          <span class="info-value">elena.v@nexustech.io</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">
+            <i class="fa-solid fa-phone"></i> Phone
+          </span>
+          <span class="info-value">+1 (555) 234-8910</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">
+            <i class="fa-solid fa-calendar-check"></i> Valid Thru
+          </span>
+          <span class="info-value">12 / 2028</span>
+        </div>
+      </section>
+
+      <!-- Card Footer / Barcode & Verification -->
+      <footer class="card-footer">
+        <div class="barcode-lines" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="footer-meta">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Authorized Personnel Only</span>
+        </div>
+      </footer>
     </div>
+  </main>
 </body>
 </html>
