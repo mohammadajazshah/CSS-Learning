@@ -1,9 +1,660 @@
+:root{
+  --bg-page: #f1f5f9;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+
+  --primary: #e57346;
+  --primary-hover: #ca7238;
+  --primary-glow: rgba(79, 70, 229, 0.16);
+
+  --success: #10b981;
+  --danger: #ef4444;
+
+  --dark-bg: #0b1120;
+  --dark-surface: rgba(255, 255, 255, 0.06);
+  --dark-border: rgba(255, 255, 255, 0.12);
+
+  --radius-xl: 24px;
+  --radius-lg: 14px;
+  --radius-md: 50px;
+  --radius-sm: 6px;
+
+  --shadow-shell: 0 30px 70px -20px rgba(15, 23, 42, 0.22),
+    0 10px 25px -10px rgba(15, 23, 42, 0.08);
+  --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 body{
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft ambient background orbs */
+.bg-orb{
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.orb-1{
+  width: 420px;
+  height: 420px;
+  background: #c7d2fe;
+  top: -120px;
+  left: -100px;
+}
+.orb-2{
+  width: 380px;
+  height: 380px;
+  background: #bae6fd;
+  bottom: -120px;
+  right: -80px;
+}
+.auth-shell{
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+  min-height: 660px;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-shell);
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+.brand-panel{
+  flex: 1.05;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.38), transparent 48%),
+    radial-gradient(circle at 85% 80%, rgba(14, 165, 233, 0.25), transparent 50%),
+    linear-gradient(160deg, #0f172a 0%, #0b1120 100%);
+  color: #f8fafc;
+  padding: 40px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot/grid overlay */
+.brand-panel::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+.brand-top,
+.brand-content,
+.brand-footer{
+  position: relative;
+  z-index: 1;
+}
+.logo{
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: #ffffff;
+}
+.logo-mark{
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #63f1e5, #46e5e5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 8px 20px -6px rgba(99, 236, 241, 0.7);
+}
+.logo-text{
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.brand-content{
+  margin: 36px 0;
+}
+.pill-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #c7d2fe;
+  margin-bottom: 20px;
+}
+.brand-content h2{
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+.brand-desc{
+  font-size: 0.96rem;
+  color: #94a3b8;
+  max-width: 38ch;
+  margin-bottom: 28px;
+}
+.feature-list{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feature-list li{
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.feature-icon{
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.16);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.feature-list strong{
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+.feature-list span{
+  font-size: 0.82rem;
+  color: #94a3b8;
+}
+.quote-card{
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  backdrop-filter: blur(8px);
+}
+.quote-card p{
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.quote-author{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.avatar{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.quote-author strong{
+  display: block;
+  font-size: 0.82rem;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.quote-author span{
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* =========================================
+   4. Right Panel: Form Area
+   ========================================= */
+.form-panel{
+  flex: 1;
+  padding: 40px 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--surface);
+}
+.form-panel > input[type="radio"]{
+  display: none;
+}
+
+/* Dynamic Header text based on active tab */
+.form-header{
+  margin-bottom: 22px;
+}
+.form-header h1{
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin-bottom: 5px;
+}
+.form-header p{
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.heading-login,
+.subtitle-login{
+  display: none;
+}
+#tab-login:checked ~ .form-header .heading-signup,
+#tab-login:checked ~ .form-header .subtitle-signup{
+  display: none;
+}
+#tab-login:checked ~ .form-header .heading-login,
+#tab-login:checked ~ .form-header .subtitle-login{
+  display: block;
+}
+
+/* =========================================
+   5. Tab Switcher
+   ========================================= */
+.tab-switcher{
+  position: relative;
+  display: flex;
+  background: #f1f5f9;
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.tab-label{
+  flex: 1;
+  text-align: center;
+  padding: 9px 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  z-index: 2;
+  transition: color var(--transition);
+  user-select: none;
+}
+.tab-indicator{
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background: var(--surface);
+  border-radius: 50px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: transform var(--transition);
+  z-index: 1;
+}
+#tab-signup:checked ~ .tab-switcher label[for="tab-signup"],
+#tab-login:checked ~ .tab-switcher label[for="tab-login"] {
+  color: var(--text-main);
+}
+#tab-login:checked ~ .tab-switcher .tab-indicator{
+  transform: translateX(100%);
+}
+
+/* =========================================
+   6. Social Buttons & Divider
+   ========================================= */
+.social-grid{
+  display: flex;
+  gap: 12px;
+}
+.btn-social{
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: border-color var(--transition), background var(--transition),
+    transform 0.15s ease;
+}
+.btn-social:hover{
+  background: var(--surface-subtle);
+  border-color: var(--border-hover);
+}
+.btn-social:active{
+  transform: scale(0.985);
+}
+.btn-social .fa-google{
+  color: #ea4335;
+}
+.divider{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.divider::before,
+.divider::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* =========================================
+   7. Forms & Pure CSS Validation
+   ========================================= */
+.auth-form{
+  display: none;
+  flex-direction: column;
+  gap: 15px;
+  animation: formFade 0.28s ease forwards;
+}
+#tab-signup:checked ~ .forms-container .signup-form{
+  display: flex;
+}
+#tab-login:checked ~ .forms-container .login-form{
+  display: flex;
+}
+
+@keyframes formFade{
+  from{
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.form-row{
+  display: flex;
+  gap: 12px;
+}
+.form-row .form-group{
+  flex: 1;
+  min-width: 0;
+}
+.form-group{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.label-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-group label{
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.input-wrapper{
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-icon{
+  position: absolute;
+  left: 14px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+  pointer-events: none;
+  transition: color var(--transition);
+}
+.status-icon{
+  position: absolute;
+  right: 13px;
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--transition), transform var(--transition);
+  pointer-events: none;
+}
+.status-icon.valid{
+  color: var(--success);
+}
+.status-icon.invalid{
+  color: var(--danger);
+}
+.input-wrapper input{
+  width: 100%;
+  padding: 11px 36px 11px 40px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color var(--transition), background var(--transition),
+    box-shadow var(--transition);
+}
+.input-wrapper input::placeholder{
+  color: var(--text-light);
+}
+.input-wrapper input:hover{
+  border-color: var(--border-hover);
+}
+.input-wrapper input:focus{
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+.input-wrapper:focus-within .input-icon{
+  color: var(--primary);
+}
+
+/* Live subtle validation cues without JS */
+.input-wrapper input:not(:placeholder-shown):valid{
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.input-wrapper input:not(:placeholder-shown):valid ~ .status-icon.valid{
+  opacity: 1;
+  transform: scale(1);
+}
+
+.input-wrapper input:not(:placeholder-shown):invalid:not(:focus){
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+.input-wrapper input:not(:placeholder-shown):invalid:not(:focus) ~ .status-icon.invalid{
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* =========================================
+   8. Custom Checkbox & Links
+   ========================================= */
+.form-options{
+  display: flex;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.checkbox-label{
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  user-select: none;
+}
+.checkbox-label input[type="checkbox"]{
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.custom-check{
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-hover);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: #ffffff;
+  transition: background var(--transition), border-color var(--transition),
+    box-shadow var(--transition);
+  flex-shrink: 0;
+}
+.checkbox-label input:checked + .custom-check{
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.checkbox-label input:focus-visible + .custom-check{
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.checkbox-label a,
+.forgot-link,
+.link-label{
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.forgot-link{
+  font-size: 0.8rem;
+}
+
+.checkbox-label a:hover,
+.forgot-link:hover,
+.link-label:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+/* =========================================
+   9. Primary Button & Switch Prompt
+   ========================================= */
+.btn-primary{
+  width: 100%;
+  padding: 13px 16px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.55);
+  transition: transform 0.16s ease, box-shadow var(--transition), filter var(--transition);
+}
+.btn-primary:hover{
+  filter: brightness(1.06);
+  box-shadow: 0 14px 26px -8px rgba(79, 70, 229, 0.65);
+  transform: translateY(-1px);
+}
+.btn-primary:active{
+  transform: translateY(0) scale(0.985);
+}
+.btn-primary:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px var(--primary-glow);
+}
+.switch-text{
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* =========================================
+   10. Responsive Breakpoints
+   ========================================= */
+@media (max-width: 900px){
+  .auth-shell{
+    max-width: 500px;
+    min-height: auto;
+    flex-direction: column;
+  }
+  .brand-panel{
+    padding: 28px 28px;
+  }
+  .brand-content,
+  .brand-footer{
+    display: none;
+  }
+  .form-panel{
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 480px){
+  body{
+    padding: 16px 12px;
+  }
+  .auth-shell{
+    border-radius: 18px;
+  }
+  .brand-panel{
+    padding: 22px 20px;
+  }
+  .form-panel{
+    padding: 26px 20px;
+  }
+  .form-header h1{
+    font-size: 1.45rem;
+  }
+  .form-row,
+  .social-grid{
+    flex-direction: column;
+    gap: 12px;
+  }
 }
