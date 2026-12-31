@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Responsive Navbar</title>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
-
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Responsive Navbar</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="logo">MyWebsite</div>
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <!-- Brand / Logo -->
+            <a href="#" class="brand">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Verda</span>
+            </a>
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Portfolio</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+            <!-- Hidden Checkbox for Pure CSS Mobile Toggle -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            
+            <!-- Hamburger / Close Icon Label -->
+            <label for="menu-toggle" class="hamburger" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars open-icon"></i>
+                <i class="fa-solid fa-xmark close-icon"></i>
+            </label>
 
-        <!-- Icons -->
-        <div class="menu-icons">
-            <i class="fa-solid fa-bars" id="openMenu"></i>
-            <i class="fa-solid fa-xmark" id="closeMenu"></i>
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li>
+                    <a href="#home" class="active">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#about">
+                        <i class="fa-solid fa-circle-info"></i> About
+                    </a>
+                </li>
+                <li>
+                    <a href="#services">
+                        <i class="fa-solid fa-layer-group"></i> Services
+                    </a>
+                </li>
+                <li>
+                    <a href="#portfolio">
+                        <i class="fa-solid fa-briefcase"></i> Work
+                    </a>
+                </li>
+                <li>
+                    <a href="#contact" class="nav-cta">
+                        <i class="fa-solid fa-paper-plane"></i> Get in Touch
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sample Page Content to Demonstrate Sticky Positioning -->
+    <main class="hero">
+        <div class="hero-content">
+            <h1>Clean, Pure CSS Navigation</h1>
+            <p>Resize your browser window or view on mobile to test the responsive hamburger menu, smooth transitions, and flexbox layout—built without a single line of JavaScript.</p>
+            <a href="#services" class="hero-btn">Explore Features <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-    </nav>
+    </main>
 
-    <script src="script.js"></script>
 </body>
 </html>

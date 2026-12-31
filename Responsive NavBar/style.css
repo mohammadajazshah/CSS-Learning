@@ -1,83 +1,225 @@
-* {
+:root{
+    --bg-page: #fafaf9;         /* Warm off-white */
+    --bg-nav: #ffffff;          /* Pure white */
+    --text-main: #1c1917;       /* Deep warm charcoal */
+    --text-muted: #57534e;      /* Warm stone gray */
+    --accent: #059669;          /* Emerald green */
+    --accent-hover: #047857;    /* Darker emerald */
+    --accent-soft: #ecfdf5;     /* Soft mint tint */
+    --border-color: #e7e5e4;    /* Light stone border */
+    --shadow: 0 4px 20px rgba(28, 25, 23, 0.06);
+    --transition: all 0.3s ease;
+}
+
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+body{
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 150vh; /* Extra height to preview sticky navbar */
 }
 
-body {
-    background: #f5f5f5;
-}
-
-/* Navbar */
-.navbar {
+/* === Navbar Container & Positioning === */
+.navbar-wrapper{
+    position: sticky;
+    top: 0;
     width: 100%;
-    padding: 15px 5%;
-    background: #111;
-    color: #fff;
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+}
+.navbar{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 72px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
 }
 
-.logo {
-    font-size: 22px;
-    font-weight: bold;
+/* === Brand / Logo === */
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    transition: var(--transition);
+}
+.brand i{
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+.brand:hover{
+    color: var(--accent);
 }
 
-/* Desktop Menu */
-.nav-links {
+/* === Navigation Links (Desktop) === */
+.nav-links{
     list-style: none;
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: 0.5rem;
 }
-
-.nav-links a {
-    color: #fff;
+.nav-links li a{
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
     text-decoration: none;
-    font-size: 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.55rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+.nav-links li a i{
+    font-size: 0.9rem;
+    transition: var(--transition);
 }
 
-/* Icons */
-.menu-icons {
+/* Hover & Active States */
+.nav-links li a:hover,
+.nav-links li a.active{
+    color: var(--accent);
+    background-color: var(--accent-soft);
+}
+
+.nav-links li a:hover i {
+    transform: translateY(-1px);
+}
+
+/* Call to Action Button */
+.nav-links li a.nav-cta{
+    background-color: var(--accent);
+    color: #ffffff;
+    margin-left: 0.5rem;
+    padding: 0.6rem 1.2rem;
+}
+
+.nav-links li a.nav-cta:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+/* === Mobile Toggle Controls (Hidden on Desktop) === */
+.menu-toggle{
     display: none;
+}
+.hamburger{
+    display: none;
+    font-size: 1.5rem;
+    color: var(--text-main);
     cursor: pointer;
+    padding: 0.4rem;
+    border-radius: 6px;
+    transition: var(--transition);
 }
-
-.menu-icons i {
-    font-size: 28px;
-    color: white;
+.hamburger:hover{
+    background-color: var(--accent-soft);
+    color: var(--accent);
+}
+.close-icon{
     display: none;
 }
 
-/* Mobile View */
-@media (max-width: 768px) {
+/* === Sample Hero Section === */
+.hero{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 1.5rem;
+    text-align: center;
+}
+.hero-content h1{
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+.hero-content p{
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+.hero-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--text-main);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.85rem 1.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+.hero-btn:hover{
+    background-color: var(--accent);
+    transform: translateY(-2px);
+}
 
-    .nav-links {
+/* === Responsive Breakpoints (Tablets & Mobile) === */
+@media (max-width: 820px){
+    .hamburger{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .nav-links{
         position: absolute;
-        top: 70px;
-        right: -250px;
-        width: 200px;
-        background: #111;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-nav);
         flex-direction: column;
-        padding: 20px;
-        gap: 20px;
-        transition: right 0.3s ease;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        
+        /* Smooth dropdown animation */
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+    .nav-links li a{
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
+    }
+    .nav-links li a.nav-cta{
+        margin-left: 0;
+        margin-top: 0.5rem;
+        justify-content: center;
     }
 
-    .nav-links.active {
-        right: 0;
+    /* When Checkbox is Checked -> Open Menu */
+    .menu-toggle:checked ~ .nav-links{
+        max-height: 450px;
+        opacity: 1;
+        padding: 1rem 1.5rem 1.5rem;
     }
 
-    .menu-icons {
-        display: block;
-    }
-
-    #openMenu {
-        display: block;
-    }
-
-    #closeMenu {
+    /* Swap Hamburger Icon for Close (X) Icon */
+    .menu-toggle:checked ~ .hamburger .open-icon{
         display: none;
+    }
+    .menu-toggle:checked ~ .hamburger .close-icon{
+        display: block;
     }
 }
