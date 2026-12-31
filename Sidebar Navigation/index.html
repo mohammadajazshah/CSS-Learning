@@ -1,11 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Sidebar Navigation</title>
+  <!-- Font Awesome CDN for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+  <!-- Checkbox hack for pure CSS mobile sidebar toggle -->
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
+  <!-- Overlay for mobile view -->
+  <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+  <div class="layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="brand">
+          <i class="fa-solid fa-layer-group brand-icon"></i>
+          <span class="brand-name">VerdantOS</span>
+        </a>
+        <!-- Mobile Close Button -->
+        <label for="sidebar-toggle" class="close-btn" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </label>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label">Main Menu</span>
+        <ul class="nav-list">
+          <li class="nav-item active">
+            <a href="#dashboard" class="nav-link">
+              <i class="fa-solid fa-chart-pie nav-icon"></i>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#analytics" class="nav-link">
+              <i class="fa-solid fa-chart-line nav-icon"></i>
+              <span class="nav-text">Analytics</span>
+              <span class="badge">New</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link">
+              <i class="fa-solid fa-folder-open nav-icon"></i>
+              <span class="nav-text">Projects</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#tasks" class="nav-link">
+              <i class="fa-solid fa-list-check nav-icon"></i>
+              <span class="nav-text">Tasks</span>
+              <span class="badge count">5</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#messages" class="nav-link">
+              <i class="fa-solid fa-envelope nav-icon"></i>
+              <span class="nav-text">Messages</span>
+            </a>
+          </li>
+        </ul>
+
+        <span class="nav-label">Management</span>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#team" class="nav-link">
+              <i class="fa-solid fa-users nav-icon"></i>
+              <span class="nav-text">Team Members</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#billing" class="nav-link">
+              <i class="fa-solid fa-file-invoice-dollar nav-icon"></i>
+              <span class="nav-text">Billing</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#settings" class="nav-link">
+              <i class="fa-solid fa-gear nav-icon"></i>
+              <span class="nav-text">Settings</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer / User Profile -->
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="user-info">
+            <p class="user-name">Aarav Mehta</p>
+            <p class="user-role">Administrator</p>
+          </div>
+          <a href="#logout" class="logout-btn" title="Log Out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <!-- Mobile Hamburger Menu -->
+          <label for="sidebar-toggle" class="menu-btn" aria-label="Open Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </label>
+          <h1 class="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search...">
+          </div>
+          <button class="icon-btn" aria-label="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <section class="content-body">
+        <div class="welcome-banner">
+          <h2>Welcome back, Aarav!</h2>
+          <p>Here is what is happening with your workspace today. Use the sidebar menu to navigate across your dashboard sections.</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div class="stat-details">
+              <p class="stat-label">Total Revenue</p>
+              <h3 class="stat-value">$48,250</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+            <div class="stat-details">
+              <p class="stat-label">Active Users</p>
+              <h3 class="stat-value">1,420</h3>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <div class="stat-details">
+              <p class="stat-label">Ongoing Projects</p>
+              <h3 class="stat-value">12</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
 </body>
 </html>
