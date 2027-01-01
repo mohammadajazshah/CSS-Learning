@@ -3,21 +3,128 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toggle Button Design</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <title>Dropdown Menu - CSS Project | TechGuy 360</title>
+    <!-- Font Awesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="btn_container">
-        <div class="btn_indicator">
-            <div class="btn_box">
-                <div class="btn_icon">
-                    <i class="sun fa-solid fa-sun"></i>
-                </div>
+
+    <header class="navbar-wrapper">
+        <nav class="navbar">
+            <!-- Brand Logo -->
+            <a href="#" class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Terra<strong>UI</strong></span>
+            </a>
+
+            <!-- Mobile Hamburger Toggle (Pure CSS Checkbox Hack) -->
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars open-icon"></i>
+                <i class="fa-solid fa-xmark close-icon"></i>
+            </label>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                </li>
+
+                <!-- Dropdown 1: Products (Multi-Level) -->
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-box-open"></i> Products
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a href="#">
+                                <i class="fa-solid fa-chart-pie"></i> Analytics Suite
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fa-solid fa-cart-shopping"></i> E-Commerce Core
+                            </a>
+                        </li>
+                        <!-- Nested Sub-Menu (Level 2) -->
+                        <li class="has-submenu">
+                            <a href="#">
+                                <span class="link-content">
+                                    <i class="fa-solid fa-screwdriver-wrench"></i> Dev Tools
+                                </span>
+                                <i class="fa-solid fa-chevron-right sub-chevron"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="#"><i class="fa-solid fa-terminal"></i> CLI Utility</a></li>
+                                <li><a href="#"><i class="fa-solid fa-code-branch"></i> API Gateway</a></li>
+                                <li><a href="#"><i class="fa-solid fa-shield-halved"></i> Auth Vault</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <i class="fa-solid fa-mobile-screen"></i> Mobile SDK
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <!-- Dropdown 2: Solutions -->
+                <li class="nav-item has-dropdown">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-lightbulb"></i> Solutions
+                        <i class="fa-solid fa-chevron-down chevron"></i>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#"><i class="fa-solid fa-building"></i> Enterprise</a></li>
+                        <li><a href="#"><i class="fa-solid fa-rocket"></i> Startups</a></li>
+                        <li><a href="#"><i class="fa-solid fa-briefcase"></i> Agencies</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#"><i class="fa-solid fa-book-open"></i> Case Studies</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-tags"></i> Pricing
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fa-solid fa-envelope"></i> Contact
+                    </a>
+                </li>
+
+                <!-- Action Button -->
+                <li class="nav-item nav-cta">
+                    <a href="#" class="btn-primary">
+                        Get Started <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Showcase Content -->
+    <main class="hero">
+        <div class="hero-card">
+            <span class="badge"><i class="fa-solid fa-code"></i> Pure HTML5 & CSS3</span>
+            <h1>Modern Dropdown Menu</h1>
+            <p>
+                Hover over <strong>Products</strong> or <strong>Solutions</strong> in the navigation bar above to explore smooth CSS transitions, multi-level nested menus, and Font Awesome iconography—with zero JavaScript required.
+            </p>
+            <div class="features-grid">
+                <div class="feature-pill"><i class="fa-solid fa-bolt"></i> Lightweight & Fast</div>
+                <div class="feature-pill"><i class="fa-solid fa-sitemap"></i> Multi-Level Support</div>
+                <div class="feature-pill"><i class="fa-solid fa-mobile-button"></i> Fully Responsive</div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <script src="script.js"></script>
 </body>
 </html>
